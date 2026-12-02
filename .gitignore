@@ -1,0 +1,33 @@
+# Default download output
+downloads/
+xhs-*/
+
+# Media accidentally written outside downloads/
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.m4a
+*.mp3
+*.opus
+*.aac
+
+# Cookies and secrets
+cookies.txt
+*cookies*
+*.env
+.env*
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.Python
+
+# OS / editors
+.DS_Store
+*.swp
+*~
