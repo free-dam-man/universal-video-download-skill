@@ -39,3 +39,10 @@
 - Additional BugPk aggregate ids: `tiktok`, `weishi`, `pipixia`, `zuiyou`, `meipai`, `lishipin`.
 - Short-link expand before routing: `t.cn`, `xhslink.cn`/`xhslink.com`, `v.douyin.com`, `v.kuaishou.com`, `b23.tv`, `vm.tiktok.com`.
 - Xiaohongshu image notes: if video parse fails, extract `window.__INITIAL_STATE__` image URLs into `xhs-<slug>/`. Do not promise watermark removal.
+
+## Tubi, independent sites, and adult sites (generic)
+
+- There is **no dedicated extractor** in this skill for Tubi or for individual adult/indie hosts. Do not invent untested site-specific parsers.
+- These URLs take the generic path: universal sniff, then yt-dlp. Many adult sites already have yt-dlp extractors; those run when yt-dlp can see the page, before raw sniffing.
+- **Tubi:** many titles are Widevine/DRM and **cannot** be downloaded this way. Non-DRM streams may still succeed via yt-dlp or sniff. Do not promise Tubi always works. Never attempt a DRM bypass.
+- Independent / adult coverage is generic only — not a catalog of URLs or host names.

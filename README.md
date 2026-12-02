@@ -2,7 +2,7 @@
 
 把任意视频链接或分享文案交给带终端的 AI，下载并校验成本地文件。默认不用登录，一个入口走完全程。
 
-覆盖：抖音 / 快手 / 微博等大陆短视频、B 站、微信视频号、小红书（视频 + 图文笔记）、YouTube / TikTok / X / Instagram / Facebook 及其他常见 yt-dlp 站点，以及未知页面的通用嗅探。
+覆盖：抖音 / 快手 / 微博等大陆短视频、B 站、微信视频号、小红书（视频 + 图文笔记）、YouTube / TikTok / X / Instagram / Facebook 及其他常见 yt-dlp 站点、Tubi，以及各类独立站 / 成人站（走已有 yt-dlp 提取器或通用嗅探，不是站点名录），还有未知页面的通用嗅探。
 
 仓库：[https://github.com/free-dam-man/universal-video-download-skill](https://github.com/free-dam-man/universal-video-download-skill)
 
@@ -68,12 +68,15 @@ python3 scripts/download.py "<url or share text>" [more urls...] [-o outdir] [--
 - 微信视频号（`weixin.qq.com/sph/...`、`channels.weixin.qq.com`）
 - 小红书：视频解析；失败则从 `window.__INITIAL_STATE__` 抽取图文笔记原图到 `xhs-<slug>/`（不承诺去水印）
 - YouTube、TikTok、X/Twitter、Instagram、Facebook，以及 Vimeo、Twitch、Reddit、Dailymotion 等常见 yt-dlp 站点
+- Tubi：非 DRM 流可以走 yt-dlp 或通用嗅探；很多 Tubi 节目是 Widevine / DRM，这种方法下不了，不要承诺一定成功，也不要尝试绕过 DRM
+- 各类独立站 / 成人站：若 yt-dlp 已有提取器，会在原始嗅探之前走 yt-dlp；否则走通用页面嗅探。这里不维护站点名录，也不编写未经测试的站点专用提取器
 - 未知页面：静态嗅探页面源码 / JS / JSON 里的 `.m3u8` / `.mp4` / `.webm` / `.mov` / `.mpd`，HLS 用 ffmpeg 分片合并成一个 MP4
 
 **不包含 / 不要承诺：**
 
-- DRM / 授权流媒体（Netflix 及同类站点）无法用本方法下载
+- DRM / 授权流媒体（Netflix 及同类站点，以及很多 Tubi 节目的 Widevine 流）无法用本方法下载，也不提供任何破解或绕过
 - 明确违法内容（包括 CSAM）禁止下载
+- 不承诺 Tubi 或任意独立站一定能下成功
 - 登录墙 / 会员墙 / 年龄墙：默认不登录；如需 Cookie，由使用者自行提供 Netscape 格式文件
 - 不承诺去掉水印
 - BugPk 是免费第三方解析服务：无密钥、无登录，但配额和稳定性不作保证

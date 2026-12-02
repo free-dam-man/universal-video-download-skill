@@ -29,8 +29,8 @@ def fetch_page(url):
 def extract_candidates(page_url, raw):
     if not raw:
         return []
-    # Some pages hide the real <source> inside a percent-encoded
-    # strencode/document.write blob, while the plain HTML holds a decoy in a comment.
+    # 2026-10-22 91porn-style lesson: real <source> is hidden in a percent-encoded
+    # strencode/document.write blob; the plain HTML holds a decoy in a comment.
     # Strip HTML comments (decoys) and percent-decode the whole page so encoded
     # media URLs become visible to the regex.
     # Strip HTML comments ONLY outside <script> blocks: old-school pages wrap
@@ -66,7 +66,7 @@ def extract_candidates(page_url, raw):
     def rank(u):
         p = urllib.parse.urlparse(u)
         ext_rank = EXT_RANK.get(os.path.splitext(p.path)[1].lower(), 9)
-        # demote likely ad creatives (e.g. /ad-i18n-dsp/ or /advert/ paths)
+        # demote likely ad creatives (e.g. kwai /ad-i18n-dsp/ or /advert/ paths; seen on 91porn-style pages)
         ad = 1 if re.search(r"/ads?[-_/]|ad-i18n|/advert", p.path, re.I) else 0
         return (ad, ext_rank)
     out.sort(key=rank)

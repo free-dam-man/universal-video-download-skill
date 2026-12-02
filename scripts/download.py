@@ -84,6 +84,9 @@ SHORT_HOSTS = (
 )
 DRM_HINTS = ("netflix.com", "disneyplus.com", "primevideo.com", "max.com",
              "hulu.com", "iqiyi.com", "youku.com", "v.qq.com", "mgtv.com")
+# tubitv.com / tubi.tv are intentionally not in this hard-fail list: many Tubi
+# titles are Widevine (out of scope), but non-DRM ones may still succeed via
+# sniff / yt-dlp. Do not add a DRM bypass, and do not promise Tubi always works.
 
 
 def run(cmd, timeout=900, extra_env=None):

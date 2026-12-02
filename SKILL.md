@@ -4,7 +4,8 @@ description: >-
   Use when the user pastes any video, page, or share link, or asks to download,
   save, or extract an online video or Xiaohongshu image note — including WeChat
   Channels, Douyin, Kuaishou, Bilibili, Xiaohongshu, YouTube, TikTok, X/Twitter,
-  Instagram, Facebook, and unknown webpages.
+  Instagram, Facebook, Tubi, independent or adult pages that yt-dlp or generic
+  sniff can handle, and unknown webpages.
 ---
 # Universal Video Download
 
@@ -57,14 +58,14 @@ Share text can contain several links; the script extracts every `http(s)` URL. A
 
 ## Universal sniff
 
-1. Known platforms use the dedicated parsers above. Hosts that already have a yt-dlp extractor typically go through yt-dlp before raw sniffing.
+1. Known platforms use the dedicated parsers above; most adult sites have yt-dlp extractors — those run before raw sniffing when yt-dlp can see them. The same generic yt-dlp / sniff path covers many independent sites (not a host catalog).
 2. Static sniff: fetch the page with curl, extract media URLs from `<video>/<source>`, `og:video`, JSON blobs, escaped URLs and JS variables.
    - Percent-decode the whole page before extracting: some sites hide the real `<source>` inside a percent-encoded `document.write(strencode2("%3c..."))` blob, while the plain-HTML `<source>` is a decoy comment.
    - Strip HTML comments only outside `<script>` blocks: old pages wrap script bodies in `<!-- -->` too.
    - Demote candidates whose path looks like an ad (`/ad-`, `ad-i18n`, `/advert`).
 3. Download: direct files via curl with the page as `Referer` + iPhone UA. `.m3u8` via `ffmpeg -i <m3u8> -c copy` (HLS shards merged into one MP4).
 4. JS-heavy pages: if static sniff is empty and the yt-dlp probe fails, open the page in a real browser, play the video, and sniff media requests at the network layer.
-5. DRM is out of scope: Widevine-style encrypted streams (Netflix and similar licensed sites) cannot be downloaded this way. Say so honestly; never fake success.
+5. DRM is out of scope: Widevine-style encrypted streams (Netflix and similar licensed sites, and many Tubi titles) cannot be downloaded this way. Say so honestly; never fake success and never attempt a DRM bypass. Non-DRM Tubi (or other) streams may still succeed via yt-dlp or page sniff — do not promise Tubi always works.
 
 ## Verify — every file, no exceptions
 
@@ -89,5 +90,5 @@ Share text can contain several links; the script extracts every `http(s)` URL. A
 
 - `references/platforms.md` — per-platform parse details and fallback routes.
 - `references/xiaohongshu-notes.md` — Xiaohongshu image-note extraction (no login).
-- `references/troubleshooting.md` — expired signatures, parse-service outages, truncated files, proxy and cookie notes.
+- `references/troubleshooting.md` — expired signatures, parse-service outages, truncated files, proxy and cookie notes, DRM / Tubi.
 - `examples/usage.md` — worked examples with real verified output.

@@ -51,5 +51,6 @@ $ python3 scripts/download.py "8.88 复制打开 https://weixin.qq.com/sph/Atest
 python3 scripts/download.py "https://weixin.qq.com/sph/<id>"     # WeChat Channels
 python3 scripts/download.py "https://v.kuaishou.com/<id>"        # Kuaishou (BugPk)
 python3 scripts/download.py "https://www.youtube.com/watch?v=.." # yt-dlp route
-python3 scripts/download.py "https://any-small-site.com/watch/1" # universal sniff
+python3 scripts/download.py "https://tubitv.com/movies/<id>"    # Tubi: only if not DRM; many titles will fail
+python3 scripts/download.py "https://any-small-site.com/watch/1" # indie / unknown: sniff, then yt-dlp
 ```

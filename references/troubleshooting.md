@@ -28,3 +28,8 @@
 ## Batch / playlist surprises
 - Default is `--no-playlist`: a YouTube watch URL downloads one video, not the whole list.
 - Pass `--playlist` only when the user asked for the list or channel.
+
+## DRM / Tubi
+- Symptom: yt-dlp reports a licensed or encrypted stream, the playlist is Widevine-protected, or the download fails after a license/MDP challenge.
+- DRM is out of scope (Netflix and similar licensed sites, and **many Tubi titles**). Say so honestly; never fake success and never attempt a DRM bypass or circumvention.
+- Non-DRM streams, including some Tubi titles if they are not Widevine-protected, can still go through yt-dlp or the universal sniff. Do not promise Tubi always works.
